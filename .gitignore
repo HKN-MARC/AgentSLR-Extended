@@ -1,0 +1,36 @@
+# ── 真实密钥/配置：绝不提交 ──────────────────────────────────────────
+agentslr_core/config.json
+**/coding_config.local.json
+.env
+*.pem
+*.key
+
+# ── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.venv-ocr/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# ── 数据 / 运行产出（体量大或含版权受限内容，不入库）────────────────────
+agentslr_core/data/
+agentslr_core/logs/
+agentslr_core/data/human_validation
+prisma_coding_extension/PRISMA_output/
+prisma_coding_extension/PRISMA_output_policy/
+prisma_coding_extension/_review_dumps/
+prisma_coding_extension/*_index.json
+prisma_coding_extension/*_index.md
+**/*.log
+**/orchestrate.log
+
+# ── 编辑器 / 系统 ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

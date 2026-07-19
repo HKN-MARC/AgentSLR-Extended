@@ -1,0 +1,26 @@
+# src/harvest/queries/wos.toml
+#
+# Web of Science Core Collection query strings, one entry per review topic.
+# Keys must be lowercase with underscores matching the --topic argument.
+#
+# If a topic key is absent here, the corresponding Scopus query string is
+# used as a fallback (which may not be syntactically valid for WoS).
+#
+# WoS query syntax guide:
+#   https://webofscience.help.clarivate.com/en-us/Content/search-operator.html
+#
+# Common field tags:
+#   TS  – topic (title + abstract + author keywords + Keywords Plus)
+#   TI  – title
+#   AB  – abstract
+#   SO  – publication name
+#
+# Example:
+#   my_review = 'TS=("term one" AND ("variant A" OR "variant B"))'
+#
+# Add your topic below and fill in the boolean query string:
+# ---------------------------------------------------------------------------
+
+[TOPIC_QUERIES_WOS]
+
+ai_ethics = '(TI=("artificial intelligence" OR AI OR "algorithmic system*" OR "automated decision-making" OR "machine learning" OR "generative AI" OR "foundation model*" OR "large language model*" OR LLM* OR "AI system*") OR AB=("artificial intelligence" OR AI OR "algorithmic system*" OR "automated decision-making" OR "machine learning" OR "generative AI" OR "foundation model*" OR "large language model*" OR LLM* OR "AI system*") OR AK=("artificial intelligence" OR AI OR "algorithmic system*" OR "automated decision-making" OR "machine learning" OR "generative AI" OR "foundation model*" OR "large language model*" OR LLM* OR "AI system*")) AND (TI=("AI governance" OR "algorithmic governance" OR "risk governance" OR "risk assessment" OR "ethical assessment" OR "ethics assessment" OR "responsible AI" OR "trustworthy AI" OR "AI assurance" OR "algorithmic audit*" OR "algorithmic impact assessment" OR "model risk management") OR AB=("AI governance" OR "algorithmic governance" OR "risk governance" OR "risk assessment" OR "ethical assessment" OR "ethics assessment" OR "responsible AI" OR "trustworthy AI" OR "AI assurance" OR "algorithmic audit*" OR "algorithmic impact assessment" OR "model risk management") OR AK=("AI governance" OR "algorithmic governance" OR "risk governance" OR "risk assessment" OR "ethical assessment" OR "ethics assessment" OR "responsible AI" OR "trustworthy AI" OR "AI assurance" OR "algorithmic audit*" OR "algorithmic impact assessment" OR "model risk management")) AND (TI=(framework* OR model* OR taxonomy OR typology OR indicator* OR metric* OR index OR checklist OR toolkit OR "assessment tool*" OR "risk classification" OR "risk grading" OR "risk matrix" OR "maturity model" OR operationalization OR operationalisation) OR AB=(framework* OR model* OR taxonomy OR typology OR indicator* OR metric* OR index OR checklist OR toolkit OR "assessment tool*" OR "risk classification" OR "risk grading" OR "risk matrix" OR "maturity model" OR operationalization OR operationalisation) OR AK=(framework* OR model* OR taxonomy OR typology OR indicator* OR metric* OR index OR checklist OR toolkit OR "assessment tool*" OR "risk classification" OR "risk grading" OR "risk matrix" OR "maturity model" OR operationalization OR operationalisation)) AND PY=(2016-2026) AND DT=(Article OR Review OR Proceedings Paper)'

@@ -1,0 +1,35 @@
+# =============================================================================
+# Parameter Extraction Scope — 配置你的领域参数范围
+# =============================================================================
+# 这段描述文本会被插入到参数筛选提示词模板中（__PARAMETER_SCOPE_DESCRIPTION__）。
+# 说明你的综述关注的是哪类定量参数，以便 LLM 判断文章是否含有可提取的目标参数。
+#
+
+#
+# 示例（AI 风险治理/伦理评估）：
+#   "We extract risk dimensions, assessment indicators, compliance elements,
+#    classification/grading criteria, and evidence-backed validation measures
+#    from AI governance or ethics assessment frameworks."
+# =============================================================================
+
+
+PARAMETER_SCOPE_DESCRIPTION = """
+We extract operationalizable AI risk governance and ethical assessment elements
+that can support a systematic review of AI risk assessment frameworks, including:
+- Risk categories, risk sources, harm types, and risk occurrence mechanisms.
+- Assessment indicators, metrics, indexes, checklist items, audit criteria, or
+  evaluation questions used for AI ethics, risk governance, AI assurance,
+  algorithmic auditing, responsible AI, or trustworthy AI.
+- Risk classification, risk grading, risk matrix, maturity model, or tiered
+  governance criteria.
+- Compliance or governance elements that could be translated into local AI risk
+  assessment dimensions.
+- Transferability of each element for local or scenario-based governance:
+  directly transferable, partially translatable, or highly localized.
+- Evidence location for each extracted item, such as section title, table/figure
+  number, page number, or original text excerpt.
+
+Do not extract generic ethics principles unless the paper turns them into a
+specific framework component, indicator, metric, classification rule, assessment
+tool, review procedure, or validation path.
+"""

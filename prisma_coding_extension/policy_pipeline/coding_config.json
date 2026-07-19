@@ -1,0 +1,19 @@
+{
+  "__comment__": "PRISMA 编码流水线配置（政策侧）。API Key 与 base_url 复用 AgentSLR 的 config.json（单一密钥来源，勿在此重复写密钥）。与文献侧 new_work/技术细节/coding_config.json 保持一致（2026-07-12 复核确认对齐）。",
+
+  "agentslr_config_path": "../../agentslr_core/config.json",
+
+  "primary_model": "anthropic/claude-sonnet-4.6",
+  "secondary_model": "openai/gpt-5.4-mini",
+
+  "temperature": 0.1,
+  "primary_max_tokens": 6144,
+  "table3_max_tokens": 24000,
+  "secondary_max_tokens": 3000,
+
+  "max_input_chars": 240000,
+  "request_timeout_sec": 240,
+  "max_retries": 4,
+  "retry_backoff_sec": 5,
+  "rate_sleep_sec": 0.5
+}

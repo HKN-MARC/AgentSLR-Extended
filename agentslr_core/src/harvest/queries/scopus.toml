@@ -1,0 +1,24 @@
+# src/harvest/queries/scopus.toml
+#
+# Scopus boolean query strings, one entry per review topic.
+# Keys must be lowercase with underscores matching the --topic argument.
+#
+# Scopus query syntax guide:
+#   https://dev.elsevier.com/tips/ScopusSearchTips.htm
+#
+# Field codes:
+#   TITLE-ABS-KEY  – search title, abstract and keywords
+#   TITLE          – title only
+#   ABS            – abstract only
+#   KEY            – keywords only
+#
+
+# ---------------------------------------------------------------------------
+
+[TOPIC_QUERIES_SCOPUS]
+
+# AI risk governance / ethical assessment systematic review.
+# AI governance / risk assessment frameworks and tools.
+# Compact harvest query to avoid HTTP 413 from an overlong GET URL.
+# Use the result-level title+abstract filter before final inclusion decisions.
+ai_ethics = 'TITLE-ABS-KEY("artificial intelligence" OR "AI system*" OR "AI model*" OR "AI-based" OR "AI based" OR "artificial intelligence system*" OR "algorithmic system*" OR "algorithmic decision*" OR "automated decision-making" OR "automated decision making" OR "machine learning" OR "deep learning" OR "generative AI" OR "foundation model*" OR "large language model*" OR LLM*) AND TITLE-ABS-KEY("AI governance" OR "artificial intelligence governance" OR "algorithmic governance" OR "responsible AI" OR "trustworthy AI" OR "AI assurance" OR "artificial intelligence assurance" OR "algorithmic audit*" OR "AI audit*" OR "artificial intelligence audit*" OR "algorithmic impact assessment" OR "AI impact assessment" OR "artificial intelligence impact assessment" OR "automated decision-making impact assessment" OR "automated decision making impact assessment" OR "AI risk assessment" OR "artificial intelligence risk assessment" OR "algorithmic risk assessment" OR "risk assessment of artificial intelligence" OR "risk assessment of AI" OR "risk assessment of algorithm*" OR "risk assessment of automated decision*" OR "AI risk management" OR "artificial intelligence risk management" OR "algorithmic risk management") AND TITLE-ABS-KEY("governance framework*" OR "risk framework*" OR "risk assessment framework*" OR "assessment framework*" OR "assurance framework*" OR "audit framework*" OR "impact assessment framework*" OR "evaluation framework*" OR "risk model*" OR "risk assessment model*" OR "assessment model*" OR "risk taxonomy" OR "risk taxonomies" OR "risk typology" OR "risk typologies" OR "risk indicator*" OR "assessment indicator*" OR "governance indicator*" OR "risk metric*" OR "assessment metric*" OR "governance metric*" OR checklist* OR toolkit* OR "assessment tool*" OR "risk assessment tool*" OR "impact assessment tool*" OR "audit tool*" OR "risk classification" OR "risk grading" OR "risk scoring" OR "risk rating" OR "risk matrix" OR "maturity model*" OR operationalization OR operationalisation) AND PUBYEAR > 2015 AND PUBYEAR < 2027 AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp))'

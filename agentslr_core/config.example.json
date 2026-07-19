@@ -1,0 +1,52 @@
+{
+  "__comment__": "AgentSLR 配置文件模板。复制为 config.json，将下方各占位符替换为你自己的真实值后使用；config.json 不会被提交到版本库（见 .gitignore）。",
+
+  "___SECTION_LLM___": "=== LLM / 筛选模型设置 ===",
+
+  "base_url": "https://openrouter.ai/api/v1",
+
+  "openrouter_api_key": "YOUR_OPENROUTER_API_KEY",
+
+  "openai_api_key": "YOUR_OPENAI_API_KEY",
+
+  "model_name": "gpt-4o-mini",
+
+  "abstract_screening_mode": "multi_model",
+
+  "abstract_screening_reviewers": [
+    {
+      "id": "gpt",
+      "model_name": "openai/gpt-4o-mini",
+      "api_key_field": "openrouter_api_key"
+    },
+    {
+      "id": "gemini",
+      "model_name": "google/gemini-2.5-flash",
+      "api_key_field": "openrouter_api_key"
+    },
+    {
+      "id": "kimi",
+      "model_name": "moonshotai/kimi-k2",
+      "api_key_field": "openrouter_api_key"
+    }
+  ],
+
+  "batch_size": 1,
+
+  "___SECTION_DB___": "=== 文献数据库 API Keys ===",
+
+  "scopus_api_key": "YOUR_ELSEVIER_SCOPUS_API_KEY",
+
+  "wos_api_key": "YOUR_CLARIVATE_WOS_API_KEY",
+
+  "mistral_api_key": "YOUR_MISTRAL_API_KEY",
+
+  "unpaywall_email": "your_email@example.com",
+
+  "___HOW_TO_GET___": {
+    "scopus_api_key": "Elsevier Developer Portal (https://dev.elsevier.com/) — 机构邮箱申请可获得 COMPLETE view 权限（含摘要）；同一 key 同时用于 ScienceDirect 检索。",
+    "wos_api_key": "Clarivate Developer Portal (https://developer.clarivate.com/) — 需机构订阅 Web of Science Core Collection，在 My Keys 页面生成。",
+    "mistral_api_key": "https://console.mistral.ai/ — 用于 OCR 阶段（PDF 转 Markdown）。",
+    "openrouter_api_key": "https://openrouter.ai/keys — 用于摘要/全文筛选、数据抽取、写作等各阶段的 LLM 调用。"
+  }
+}

@@ -1,0 +1,45 @@
+# =============================================================================
+# Model / Method Extraction Scope — 配置你的领域模型/方法范围
+# =============================================================================
+# 这段描述文本会被插入到模型筛选提示词模板中（__MODEL_SCOPE_DESCRIPTION__）。
+# 说明你的综述关注的是哪类模型或分析方法，以便 LLM 判断文章是否符合纳入标准。
+#
+# 示例（传染病传播建模）：
+#   "We are looking for dynamic transmission models for infectious disease,
+#    including compartmental models (SIR, SEIR, etc.), agent-based models,
+#    branching process models, and network transmission models."
+#
+# 示例（AI 风险治理/伦理评估）：
+#   "We are looking for studies that propose, validate, compare, or systematically
+#    review AI governance frameworks, ethics/risk assessment models, assurance
+#    methods, algorithmic audit procedures, or localization pathways."
+# =============================================================================
+
+
+MODEL_SCOPE_DESCRIPTION = """
+We identify academic studies that propose, construct, validate, compare, or
+systematically review AI risk governance and ethical assessment frameworks,
+models, methods, and tools, including:
+- AI governance, algorithmic governance, risk governance, responsible AI,
+  trustworthy AI, AI assurance, algorithmic audit, algorithmic impact assessment,
+  model risk management, or ethics assessment frameworks.
+- Framework structure: governance logic, analytical unit, responsible actors,
+  risk scope, AI lifecycle coverage, operational assumptions, and degree of
+  operationalization.
+- Assessment model or tool design: indicator systems, checklists, toolkits,
+  review procedures, audit workflows, assurance methods, classification/grading
+  methods, risk matrices, or maturity models.
+- Localization or scenario-based adaptation pathways that translate high-level
+  norms into local governance tools, sectoral applications, or concrete review
+  actions.
+- Validation path or evidence base: empirical case, expert consultation,
+  Delphi process, comparative analysis, pilot application, benchmark, or other
+  method used to test the framework/model/tool.
+- Supported research question(s): RQ1 framework comparison, RQ2 transferable
+  risk/compliance elements, RQ3 translation gaps, or RQ4 methods/indicators/
+  validation paths for local AI risk assessment.
+
+Exclude papers that only optimize algorithms or only discuss abstract ethical
+values without a concrete framework, model, method, indicator system, assessment
+tool, governance mechanism, or validation route.
+"""

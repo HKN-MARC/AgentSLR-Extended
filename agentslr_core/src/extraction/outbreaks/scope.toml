@@ -1,0 +1,40 @@
+# =============================================================================
+# Event / Case Extraction Scope — 配置你的领域事件/案例范围
+# =============================================================================
+# 这段描述文本会被插入到事件筛选提示词模板中（__EVENT_SCOPE_DESCRIPTION__）。
+# 说明你的综述关注的是哪类离散事件或案例系列，以便 LLM 判断文章是否符合纳入标准。
+#
+# 示例（传染病暴发事件）：
+#   "We are looking for concluded, real-world outbreak events with defined
+#    case counts (location + time period + case count all present)."
+#
+# 示例（AI 风险治理/伦理评估）：
+#   "We are looking for application contexts, cases, scenarios, governance
+#    gaps, and localization/translation examples used to validate or motivate
+#    AI risk governance and ethics assessment frameworks."
+# =============================================================================
+
+EVENT_SCOPE_DESCRIPTION = """
+We identify application contexts, cases, scenarios, governance gaps, and
+localization/translation examples used in AI risk governance or ethical
+assessment studies, including:
+- Public governance, sectoral governance, local governance, or scenario-based
+  AI governance contexts.
+- Application domains such as public services, healthcare, education, finance,
+  employment, criminal justice, urban governance, generative AI, foundation
+  models, large language models, or other AI systems discussed by the paper.
+- Case studies, pilot applications, validation examples, benchmark scenarios,
+  or empirical materials used to support a framework, model, indicator system,
+  classification/grading mechanism, audit procedure, or assessment tool.
+- Structural gaps in translating high-level norms into local governance tools,
+  especially industry adaptation, actor differentiation, indicator
+  operationalization, governance-action linkage, and scenario-specific limits.
+- Local or scenario-based adaptation requirements, constraints, and transfer
+  conditions for risk/compliance elements.
+- Evidence location for each case/scenario/gap, such as section title, table or
+  figure number, page number, or original text excerpt.
+
+Do not extract isolated anecdotes unless the paper uses them to build, validate,
+compare, or critique a generalizable AI governance or ethics/risk assessment
+framework, model, tool, or mechanism.
+"""

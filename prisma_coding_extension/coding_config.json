@@ -1,0 +1,25 @@
+{
+  "__comment__": "PRISMA 编码流水线配置。API Key 与 base_url 复用 AgentSLR 的 config.json（单一密钥来源，勿在此重复写密钥）。",
+
+  "agentslr_config_path": "../agentslr_core/config.json",
+
+  "primary_model": "anthropic/claude-sonnet-4.6",
+  "secondary_model": "openai/gpt-5.4-mini",
+
+  "__model_note__": "2026-07-08 曾为省钱把主AI降为 claude-haiku-4.5；2026-07-11 改回 claude-sonnet-4.6（质量优先，成本约为 haiku-4.5 的 4~5 倍）。辅AI最初改为 gpt-4o-mini 但2026-07-11实测发现问题（见下），改回 gpt-5.4-mini。",
+
+  "__secondary_model_note__": "2026-07-11 实测对比：用同一篇文献+同一份主AI草稿，分别跑 gpt-4o-mini / gpt-5.4-mini / gpt-5.4 三档辅AI复核，发现 gpt-4o-mini 输出不仅简短（表2约1000字符/表3约660字符，且不是 token 上限截断，是模型本身倾向简短），还两次独立产生了假阳性纠错——对表3中本来就正确的字段（R05 risk_category_l1、R11 risk_category_l2）声称'分类错误'并给出'修正建议'，若人工照做反而会把对的字段改错。gpt-5.4-mini 输出详尽3倍以上，且抓到了主AI自身的真实事实性错误（如把原文4阶段生命周期误写成5阶段、检查项数12误写成14），未出现幻觉式假纠错，故切换为辅AI默认模型。gpt-5.4（原经济改革前的方案）复核质量更深但输出更长、成本更高，可用于抽样人工重点核查或高风险文献，未设为默认。",
+
+  "__token_note__": "2026-07-11 模板修订后表2 新增4个创新收益字段，实测 primary_max_tokens=4096 会被打满导致末尾字段截断（（AI未输出）），上调至 6144。辅AI换成 gpt-5.4-mini 后输出明显变长（表3复核实测约3100字符/单次调用），secondary_max_tokens 从 2048 上调至 3000 避免截断。主AI换回 sonnet-4.6 后，在政策侧同款配置实测 table3_max_tokens=8000/16000 对风险项极丰富的文件（如 NIST AI RMF，共抽取38项）仍会被打满截断（finish_reason=length），24000 时 finish_reason=stop 自然完成，文献侧同步上调至 24000 以防同样问题（sonnet 编码更详尽，风险项多的论文更容易触顶；多数文献远用不到这个上限，按实际输出token计费不会多花钱）。",
+
+  "temperature": 0.1,
+  "primary_max_tokens": 6144,
+  "table3_max_tokens": 24000,
+  "secondary_max_tokens": 3000,
+
+  "max_input_chars": 240000,
+  "request_timeout_sec": 240,
+  "max_retries": 4,
+  "retry_backoff_sec": 5,
+  "rate_sleep_sec": 0.5
+}
