@@ -1,4 +1,4 @@
-# AgentSLR-Extended
+# agent_workflow
 
 一个面向**系统性文献综述（Systematic Literature Review, SLR）自动化**的两层框架：
 
@@ -12,7 +12,7 @@
 ## 目录结构
 
 ```
-AgentSLR-Extended/
+agent_workflow/
 ├── agentslr_core/                 # AgentSLR 核心流水线（源自 OxRML/AgentSLR，含本项目定制）
 │   ├── main.py                    # 入口：按 --stage 调度各阶段
 │   ├── args.py / config.py        # CLI 参数与配置加载（config.json，需自行创建）
